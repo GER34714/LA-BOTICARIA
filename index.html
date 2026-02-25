@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>La Boticaria Puerto Madryn | Demo Landing</title>
+  <meta name="description" content="Landing demo para La Boticaria Puerto Madryn. Bienestar natural, fitoterapia, reflexología, turnos y contacto por WhatsApp." />
+  <meta name="theme-color" content="#4CAF50" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="La Boticaria Puerto Madryn | Demo Landing" />
+  <meta property="og:description" content="Bienestar natural, fitoterapia, reflexología, turnos y contacto por WhatsApp." />
+  <meta property="og:image" content="https://iili.io/qKcbvWJ.jpg" />
+  <meta property="og:url" content="https://example.com/" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="La Boticaria Puerto Madryn | Demo Landing" />
+  <meta name="twitter:description" content="Bienestar natural, fitoterapia, reflexología, turnos y contacto por WhatsApp." />
+  <meta name="twitter:image" content="https://iili.io/qKcbvWJ.jpg" />
+
+  <style>
+    :root{
+      --bg: #f7f5ef;
+      --bg-2: #eef8ee;
+      --panel: rgba(255,255,255,.82);
+      --panel-strong: #ffffff;
+      --line: rgba(46,125,50,.14);
+      --text: #1f2937;
+      --muted: #5f6b6f;
+      --green: #4caf50;
+      --green-2: #2e7d32;
+      --terra: #b44a3c;
+      --shadow: 0 12px 36px rgba(32, 60, 36, .08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --max: 1180px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at -5% -10%, rgba(76,175,80,.12), transparent 60%),
+        radial-gradient(700px 420px at 110% 0%, rgba(180,74,60,.08), transparent 60%),
+        radial-gradient(500px 350px at 20% 40%, rgba(76,175,80,.06), transparent 65%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after{
+      content:"";
+      position:fixed;
+      inset:auto;
+      width:340px;
+      height:340px;
+      border-radius:50%;
+      filter: blur(70px);
+      opacity:.18;
+      pointer-events:none;
+      z-index:0;
+    }
+    body::before{
+      background: #7bd77f;
+      top: 8%;
+      left: -120px;
+    }
+    body::after{
+      background: #d88b81;
+      bottom: 10%;
+      right: -120px;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{
+      width: min(var(--max), calc(100% - 32px));
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar{
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(247,245,239,.62);
+      border-bottom: 1px solid rgba(46,125,50,.08);
+    }
+
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+
+    .brand-inline{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge{
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 35%, #ffffff 0 28%, transparent 29%),
+        conic-gradient(from 200deg, #57c45a 0 32%, #8ce08f 32% 48%, #b44a3c 48% 72%, #d67f73 72% 100%);
+      border: 2px solid rgba(255,255,255,.8);
+      box-shadow: 0 6px 16px rgba(0,0,0,.08);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .brand-badge::after{
+      content:"LB";
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:.72rem;
+      color:#fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,.18);
+    }
+
+    .brand-text{
+      min-width: 0;
+    }
+    .brand-text strong{
+      display:block;
+      font-size: .95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-text span{
+      display:block;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border:1px solid transparent;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: .95rem;
+      cursor:pointer;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .btn-primary{
+      background: linear-gradient(180deg, #57c45a, #3ea742);
+      color:#fff;
+      box-shadow: 0 10px 22px rgba(76,175,80,.24);
+    }
+    .btn-primary:hover{box-shadow: 0 14px 24px rgba(76,175,80,.30)}
+    .btn-secondary{
+      background: rgba(255,255,255,.8);
+      border-color: rgba(46,125,50,.14);
+      color: var(--green-2);
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.65);
+      border-color: rgba(31,41,55,.08);
+      color: var(--text);
+    }
+
+    .hero{
+      padding: 42px 0 26px;
+    }
+
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .card{
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-main{
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::before{
+      content:"";
+      position:absolute;
+      width: 420px;
+      height: 420px;
+      right: -160px;
+      top: -150px;
+      background: radial-gradient(circle, rgba(76,175,80,.17), transparent 65%);
+      border-radius:50%;
+      pointer-events:none;
+    }
+
+    .chip-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom: 14px;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .83rem;
+      color: #2b4730;
+      background: rgba(255,255,255,.86);
+      border: 1px solid rgba(46,125,50,.12);
+    }
+
+    .hero-title{
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.05;
+      margin: 0 0 10px;
+      letter-spacing: -.02em;
+    }
+
+    .hero-title .accent{
+      color: var(--green-2);
+      display:block;
+    }
+
+    .hero-sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.55;
+      max-width: 58ch;
+    }
+
+    .hero-cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom: 16px;
+    }
+
+    .hero-mini{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:10px;
+      margin-top: 8px;
+    }
+
+    .mini-card{
+      background: rgba(255,255,255,.8);
+      border:1px solid rgba(46,125,50,.10);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .mini-card .label{
+      color: var(--muted);
+      font-size: .76rem;
+      margin-bottom: 4px;
+    }
+    .mini-card .value{
+      font-weight: 700;
+      font-size: .92rem;
+      color: var(--green-2);
+      line-height: 1.2;
+    }
+
+    .hero-side{
+      padding: 18px;
+      display:grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .profile-panel{
+      background: var(--panel-strong);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(46,125,50,.10);
+      box-shadow: 0 8px 20px rgba(0,0,0,.04);
+    }
+
+    .profile-head{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom: 12px;
+    }
+
+    .logo-round{
+      width: 62px;
+      height: 62px;
+      border-radius:50%;
+      border: 2px solid rgba(76,175,80,.18);
+      background:
+        radial-gradient(circle at 28% 35%, #ffffff 0 26%, transparent 27%),
+        conic-gradient(from 210deg, #5fd163 0 34%, #8ce08f 34% 49%, #b44a3c 49% 73%, #d68a7f 73% 100%);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.85);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .logo-round::after{
+      content:"La";
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:700;
+      font-size:.95rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,.2);
+    }
+
+    .profile-head h2{
+      margin:0;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+    .profile-head p{
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .stat-grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:10px;
+      margin-bottom: 12px;
+    }
+
+    .stat{
+      border: 1px solid rgba(46,125,50,.10);
+      background: rgba(76,175,80,.04);
+      border-radius: 12px;
+      padding: 10px;
+      text-align:center;
+    }
+    .stat strong{
+      display:block;
+      font-size: 1rem;
+      color: var(--green-2);
+      line-height:1;
+      margin-bottom: 4px;
+    }
+    .stat span{
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .info-list{
+      display:grid;
+      gap:8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-list li{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      font-size: .9rem;
+      color: #31423e;
+      line-height: 1.35;
+    }
+
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      margin-top:.38rem;
+      background: var(--green);
+      flex-shrink:0;
+      box-shadow: 0 0 0 4px rgba(76,175,80,.15);
+    }
+
+    .quick-box{
+      display:grid;
+      gap:10px;
+    }
+
+    .quick-item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(46,125,50,.10);
+      box-shadow: 0 6px 16px rgba(0,0,0,.03);
+    }
+
+    .quick-item .left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
+    }
+
+    .quick-icon{
+      width:38px;height:38px;border-radius:12px;
+      display:grid;place-items:center;
+      background: rgba(76,175,80,.10);
+      color: var(--green-2);
+      flex-shrink:0;
+      font-weight:700;
+    }
+
+    .quick-item strong{
+      display:block;
+      font-size:.9rem;
+      line-height:1.15;
+    }
+    .quick-item small{
+      display:block;
+      color:var(--muted);
+      font-size:.78rem;
+      margin-top:2px;
+    }
+
+    section{
+      padding: 16px 0;
+    }
+
+    .section-card{
+      padding: 22px;
+    }
+
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3{
+      margin:0;
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      letter-spacing: -.02em;
+    }
+
+    .section-head p{
+      margin:6px 0 0;
+      color: var(--muted);
+      max-width: 62ch;
+      line-height: 1.45;
+      font-size: .95rem;
+    }
+
+    .badge-soft{
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: .8rem;
+      color: #4b5a57;
+      background: rgba(255,255,255,.8);
+      border: 1px solid rgba(31,41,55,.07);
+      white-space: nowrap;
+    }
+
+    .grid-4{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .service{
+      border: 1px solid rgba(46,125,50,.11);
+      background: rgba(255,255,255,.82);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .service .icon{
+      width:40px;height:40px;border-radius:12px;
+      background: rgba(76,175,80,.10);
+      display:grid;place-items:center;
+      color: var(--green-2);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .service h4{
+      margin:0 0 6px;
+      font-size: .98rem;
+    }
+    .service p{
+      margin:0;
+      color: var(--muted);
+      line-height:1.45;
+      font-size: .88rem;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .plant-card{
+      border-radius: 16px;
+      border: 1px solid rgba(46,125,50,.11);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.84));
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .plant-visual{
+      height: 138px;
+      background:
+        radial-gradient(110px 60px at 15% 30%, rgba(76,175,80,.16), transparent 60%),
+        radial-gradient(90px 50px at 80% 20%, rgba(180,74,60,.10), transparent 60%),
+        linear-gradient(160deg, #f8fff8 0%, #eef9ef 55%, #f7f5ef 100%);
+      position: relative;
+    }
+    .leaf{
+      position:absolute;
+      border-radius: 100px 10px 100px 10px;
+      background: linear-gradient(180deg, rgba(76,175,80,.38), rgba(46,125,50,.22));
+      filter: blur(.1px);
+      transform-origin: bottom center;
+    }
+    .leaf.l1{width:34px;height:86px;left:18%;top:26%;transform:rotate(-28deg)}
+    .leaf.l2{width:28px;height:74px;left:28%;top:38%;transform:rotate(8deg)}
+    .leaf.l3{width:36px;height:92px;right:24%;top:22%;transform:rotate(22deg)}
+    .leaf.l4{width:22px;height:58px;right:16%;top:42%;transform:rotate(-12deg)}
+
+    .plant-body{
+      padding: 14px;
+      display:grid;
+      gap:8px;
+    }
+    .plant-body h4{
+      margin:0;
+      font-size:1rem;
+    }
+    .plant-body p{
+      margin:0;
+      color:var(--muted);
+      font-size:.88rem;
+      line-height:1.42;
+    }
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .tag{
+      font-size:.75rem;
+      border-radius:999px;
+      padding:5px 8px;
+      background: rgba(76,175,80,.08);
+      color: var(--green-2);
+      border:1px solid rgba(76,175,80,.10);
+    }
+
+    .news-grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:12px;
+    }
+
+    .news-list{
+      display:grid;
+      gap:10px;
+    }
+
+    .news-item{
+      border: 1px solid rgba(46,125,50,.10);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255,255,255,.85);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+
+    .news-pill{
+      flex-shrink:0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(180,74,60,.10);
+      color: var(--terra);
+      border: 1px solid rgba(180,74,60,.10);
+      font-size:.75rem;
+      font-weight:600;
+    }
+
+    .news-item h4{
+      margin:0 0 3px;
+      font-size:.94rem;
+    }
+    .news-item p{
+      margin:0;
+      color: var(--muted);
+      line-height: 1.4;
+      font-size:.86rem;
+    }
+
+    .highlight-box{
+      border: 1px solid rgba(46,125,50,.10);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(238,248,238,.92));
+      padding: 16px;
+      display:grid;
+      gap:10px;
+      align-content:start;
+    }
+    .highlight-box h4{
+      margin:0;
+      font-size:1rem;
+    }
+    .highlight-list{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:grid;
+      gap:8px;
+    }
+    .highlight-list li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:#33423f;
+      font-size:.9rem;
+      line-height:1.35;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .step{
+      border-radius: 16px;
+      border: 1px solid rgba(46,125,50,.11);
+      background: rgba(255,255,255,.85);
+      padding: 14px;
+    }
+    .step-num{
+      width:32px;height:32px;border-radius:50%;
+      display:grid;place-items:center;
+      background: rgba(76,175,80,.12);
+      color: var(--green-2);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step h4{
+      margin:0 0 6px;
+      font-size:.95rem;
+    }
+    .step p{
+      margin:0;
+      color: var(--muted);
+      font-size:.86rem;
+      line-height:1.42;
+    }
+
+    .cta-panel{
+      padding: 18px;
+      border-radius: 18px;
+      background:
+        radial-gradient(180px 90px at 0% 0%, rgba(76,175,80,.12), transparent 60%),
+        radial-gradient(180px 90px at 100% 100%, rgba(180,74,60,.08), transparent 60%),
+        rgba(255,255,255,.9);
+      border: 1px solid rgba(46,125,50,.12);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .cta-panel h4{
+      margin:0;
+      font-size:1.02rem;
+    }
+    .cta-panel p{
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.88rem;
+    }
+
+    .links-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:12px;
+    }
+
+    .link-card{
+      border-radius: 16px;
+      border: 1px solid rgba(46,125,50,.11);
+      background: rgba(255,255,255,.86);
+      padding: 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .link-card .left{
+      min-width:0;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .link-card .ico{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background: rgba(76,175,80,.10);
+      color: var(--green-2);
+      font-weight:700;
+      flex-shrink:0;
+    }
+    .link-card h4{
+      margin:0 0 4px;
+      font-size:.95rem;
+    }
+    .link-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:.84rem;
+      line-height:1.35;
+    }
+
+    .trust-grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:12px;
+    }
+    .trust{
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(255,255,255,.86);
+      border:1px solid rgba(46,125,50,.10);
+      text-align:center;
+    }
+    .trust strong{
+      display:block;
+      font-size:.94rem;
+      margin-bottom:4px;
+      color: var(--green-2);
+    }
+    .trust span{
+      color: var(--muted);
+      font-size:.82rem;
+      line-height:1.35;
+      display:block;
+    }
+
+    footer{
+      padding: 18px 0 90px;
+    }
+    .footer-wrap{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:12px;
+      align-items:start;
+    }
+    .footer-card{
+      padding: 18px;
+    }
+    .footer-card p{
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height:1.45;
+      font-size:.9rem;
+    }
+    .footer-links{
+      display:grid;
+      gap:8px;
+      font-size:.92rem;
+    }
+    .footer-links a{
+      color:#33423f;
+    }
+    .footer-note{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .credit{
+      margin-top: 10px;
+      font-size: .9rem;
+    }
+    .credit a{
+      color: var(--green-2);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display:grid;
+      place-items:center;
+      background: #25D366;
+      box-shadow: 0 14px 24px rgba(37,211,102,.30);
+      border: 2px solid rgba(255,255,255,.85);
+      transition: .2s ease;
+    }
+    .wa-float:hover{
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 30px rgba(37,211,102,.34);
+    }
+    .wa-float svg{
+      width: 28px;
+      height: 28px;
+      fill: #fff;
+    }
+
+    @media (max-width: 980px){
+      .hero-wrap{grid-template-columns: 1fr}
+      .grid-4{grid-template-columns: repeat(2,1fr)}
+      .grid-3{grid-template-columns: 1fr}
+      .news-grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .links-grid{grid-template-columns:1fr}
+      .trust-grid{grid-template-columns: repeat(2,1fr)}
+      .footer-wrap{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 640px){
+      .container{width:min(var(--max), calc(100% - 20px))}
+      .topbar{padding: 10px 0}
+      .topbar-inner{align-items:flex-start}
+      .top-actions{
+        width:100%;
+        justify-content:stretch;
+      }
+      .top-actions .btn{
+        flex:1 1 calc(50% - 4px);
+        min-width:0;
+        padding:10px 12px;
+        font-size:.88rem;
+      }
+      .hero{padding-top: 16px}
+      .hero-main{padding: 18px}
+      .hero-side{padding: 14px}
+      .hero-mini{grid-template-columns:1fr}
+      .stat-grid{grid-template-columns:repeat(3,1fr)}
+      .section-card{padding:16px}
+      .grid-4{grid-template-columns:1fr}
+      .trust-grid{grid-template-columns:1fr}
+      .hero-cta .btn{
+        width:100%;
+      }
+      .brand-text strong{font-size:.9rem}
+      .wa-float{
+        width: 56px;
+        height: 56px;
+        right: 12px;
+        bottom: 12px;
+      }
+      footer{padding-bottom: 86px}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-inline">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div class="brand-text">
+          <strong>La Boticaria Puerto Madryn</strong>
+          <span>Salud / belleza · Puerto Madryn, Chubut</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="btn btn-secondary" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-primary" href="https://wa.me/541166829897?text=Hola%20La%20Boticaria%20Puerto%20Madryn%2C%20vi%20su%20web%20demo%20y%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">Pedir turno</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-wrap">
+          <div class="card hero-main">
+            <div class="chip-row">
+              <div class="chip">Bienestar natural</div>
+              <div class="chip">Fitoterapia</div>
+              <div class="chip">Reflexología</div>
+              <div class="chip">Atención personalizada</div>
+            </div>
+
+            <h1 class="hero-title">
+              La Boticaria
+              <span class="accent">Puerto Madryn</span>
+            </h1>
+
+            <p class="hero-sub">
+              Espacio dedicado al bienestar con propuestas de fitoterapia, reflexología y acompañamiento personalizado.
+              Una forma más ordenada, cálida y profesional de presentar servicios, novedades y turnos en un solo lugar.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://wa.me/541166829897?text=Hola%20La%20Boticaria%20Puerto%20Madryn%2C%20quiero%20consultar%20por%20turnos." target="_blank" rel="noopener noreferrer">Pedir turno por WhatsApp</a>
+              <a class="btn btn-ghost" href="#catalogo">Ver catálogo y formulario</a>
+            </div>
+
+            <div class="hero-mini">
+              <div class="mini-card">
+                <div class="label">Ubicación</div>
+                <div class="value">Puerto Madryn<br />Chubut</div>
+              </div>
+              <div class="mini-card">
+                <div class="label">Contenido destacado</div>
+                <div class="value">Novedades<br />Plantas del mes</div>
+              </div>
+              <div class="mini-card">
+                <div class="label">Canal principal</div>
+                <div class="value">WhatsApp<br />+54 11 6682-9897</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card hero-side" aria-label="Resumen del perfil">
+            <div class="profile-panel">
+              <div class="profile-head">
+                <div class="logo-round" aria-hidden="true"></div>
+                <div>
+                  <h2>La Boticaria Puerto Madryn</h2>
+                  <p>@laboticariapm · Salud / belleza</p>
+                </div>
+              </div>
+
+              <div class="stat-grid">
+                <div class="stat">
+                  <strong>181</strong>
+                  <span>publicaciones</span>
+                </div>
+                <div class="stat">
+                  <strong>1.747</strong>
+                  <span>seguidores</span>
+                </div>
+                <div class="stat">
+                  <strong>503</strong>
+                  <span>seguidos</span>
+                </div>
+              </div>
+
+              <ul class="info-list">
+                <li><span class="dot"></span><span>Catálogo de productos y propuestas</span></li>
+                <li><span class="dot"></span><span>Turnos y consultas por WhatsApp</span></li>
+                <li><span class="dot"></span><span>Novedades y plantas del mes</span></li>
+                <li><span class="dot"></span><span>Formulario de contacto / consulta</span></li>
+              </ul>
+            </div>
+
+            <div class="quick-box">
+              <div class="quick-item">
+                <div class="left">
+                  <div class="quick-icon">N</div>
+                  <div>
+                    <strong>Novedades</strong>
+                    <small>Actualizaciones, actividades y propuestas</small>
+                  </div>
+                </div>
+                <span class="badge-soft">Activo</span>
+              </div>
+
+              <div class="quick-item">
+                <div class="left">
+                  <div class="quick-icon">P</div>
+                  <div>
+                    <strong>Plantas del mes</strong>
+                    <small>Selecciones destacadas por temporada</small>
+                  </div>
+                </div>
+                <span class="badge-soft">Destacado</span>
+              </div>
+
+              <div class="quick-item">
+                <div class="left">
+                  <div class="quick-icon">W</div>
+                  <div>
+                    <strong>Turnos / consultas</strong>
+                    <small>Atención directa por WhatsApp</small>
+                  </div>
+                </div>
+                <a class="badge-soft" href="https://wa.me/541166829897" target="_blank" rel="noopener noreferrer">Abrir</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="container">
+        <div class="card section-card">
+          <div class="section-head">
+            <div>
+              <h3>Un espacio de bienestar con enfoque natural</h3>
+              <p>
+                Esta sección ordena lo que hoy muchas veces queda disperso en redes: servicios, forma de atención y
+                vías de contacto, con una presentación más clara y profesional.
+              </p>
+            </div>
+            <span class="badge-soft">Demo de presentación</span>
+          </div>
+
+          <div class="grid-4">
+            <article class="service">
+              <div class="icon">R</div>
+              <h4>Reflexología</h4>
+              <p>
+                Sesiones orientadas a la relajación, bienestar general y acompañamiento integral.
+              </p>
+            </article>
+
+            <article class="service">
+              <div class="icon">F</div>
+              <h4>Fitoterapia</h4>
+              <p>
+                Orientación y propuestas relacionadas con plantas y alternativas naturales.
+              </p>
+            </article>
+
+            <article class="service">
+              <div class="icon">P</div>
+              <h4>Plantas y preparados</h4>
+              <p>
+                Opciones del catálogo para distintas necesidades, con atención personalizada.
+              </p>
+            </article>
+
+            <article class="service">
+              <div class="icon">A</div>
+              <h4>Atención por WhatsApp</h4>
+              <p>
+                Consultas, turnos y seguimiento de forma directa, rápida y simple.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANTAS DEL MES -->
+    <section id="plantas">
+      <div class="container">
+        <div class="card section-card">
+          <div class="section-head">
+            <div>
+              <h3>Plantas del mes</h3>
+              <p>
+                Bloque ideal para destacar productos, plantas o recomendaciones de temporada, con consultas directas por WhatsApp.
+              </p>
+            </div>
+            <span class="badge-soft">Contenido dinámico / actualizable</span>
+          </div>
+
+          <div class="grid-3">
+            <article class="plant-card">
+              <div class="plant-visual" aria-hidden="true">
+                <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="leaf l4"></span>
+              </div>
+              <div class="plant-body">
+                <h4>Carqueja</h4>
+                <p>
+                  Planta destacada del mes para consultas y recomendaciones según cada necesidad.
+                </p>
+                <div class="tags">
+                  <span class="tag">Planta destacada</span>
+                  <span class="tag">Consulta personalizada</span>
+                </div>
+                <a class="btn btn-secondary" href="https://wa.me/541166829897?text=Hola%2C%20quiero%20consultar%20por%20Carqueja." target="_blank" rel="noopener noreferrer">Consultar</a>
+              </div>
+            </article>
+
+            <article class="plant-card">
+              <div class="plant-visual" aria-hidden="true">
+                <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="leaf l4"></span>
+              </div>
+              <div class="plant-body">
+                <h4>Manzanilla</h4>
+                <p>
+                  Propuesta natural muy consultada, presentada acá como ejemplo de producto destacado.
+                </p>
+                <div class="tags">
+                  <span class="tag">Temporada</span>
+                  <span class="tag">Novedades</span>
+                </div>
+                <a class="btn btn-secondary" href="https://wa.me/541166829897?text=Hola%2C%20quiero%20consultar%20por%20Manzanilla." target="_blank" rel="noopener noreferrer">Consultar</a>
+              </div>
+            </article>
+
+            <article class="plant-card">
+              <div class="plant-visual" aria-hidden="true">
+                <span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="leaf l4"></span>
+              </div>
+              <div class="plant-body">
+                <h4>Caléndula</h4>
+                <p>
+                  Otra opción para mostrar recomendaciones mensuales y generar consultas desde la web.
+                </p>
+                <div class="tags">
+                  <span class="tag">Destacados</span>
+                  <span class="tag">Consulta por WhatsApp</span>
+                </div>
+                <a class="btn btn-secondary" href="https://wa.me/541166829897?text=Hola%2C%20quiero%20consultar%20por%20Cal%C3%A9ndula." target="_blank" rel="noopener noreferrer">Consultar</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOVEDADES -->
+    <section id="novedades">
+      <div class="container">
+        <div class="card section-card">
+          <div class="section-head">
+            <div>
+              <h3>Novedades y propuestas</h3>
+              <p>
+                Un lugar para centralizar actualizaciones, talleres, actividades, recomendaciones y anuncios del espacio.
+              </p>
+            </div>
+            <span class="badge-soft">Ideal para compartir en bio</span>
+          </div>
+
+          <div class="news-grid">
+            <div class="news-list">
+              <article class="news-item">
+                <span class="news-pill">Novedad</span>
+                <div>
+                  <h4>Turnos disponibles para reflexología</h4>
+                  <p>
+                    Publicación rápida de disponibilidad semanal con CTA directo a WhatsApp para reservar.
+                  </p>
+                </div>
+              </article>
+
+              <article class="news-item">
+                <span class="news-pill">Actividad</span>
+                <div>
+                  <h4>Talleres / encuentros</h4>
+                  <p>
+                    Espacio para difundir actividades especiales y mantener la comunicación clara fuera de Instagram.
+                  </p>
+                </div>
+              </article>
+
+              <article class="news-item">
+                <span class="news-pill">Catálogo</span>
+                <div>
+                  <h4>Actualizaciones de productos y plantas</h4>
+                  <p>
+                    Sección pensada para anunciar incorporaciones o recomendaciones de temporada.
+                  </p>
+                </div>
+              </article>
+
+              <article class="news-item">
+                <span class="news-pill">Comunidad</span>
+                <div>
+                  <h4>Contenido educativo / informativo</h4>
+                  <p>
+                    Notas breves y publicaciones útiles para fortalecer confianza y presencia digital.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <aside class="highlight-box">
+              <h4>Lo que esta demo resuelve</h4>
+              <ul class="highlight-list">
+                <li><span class="dot"></span><span>Presenta mejor el negocio que solo una bio de Instagram.</span></li>
+                <li><span class="dot"></span><span>Ordena servicios, novedades y vías de contacto.</span></li>
+                <li><span class="dot"></span><span>Centraliza WhatsApp + catálogo + formulario en un solo link.</span></li>
+                <li><span class="dot"></span><span>Mejora imagen profesional para compartir en bio, estados o campañas.</span></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / TURNOS -->
+    <section id="turnos">
+      <div class="container">
+        <div class="card section-card">
+          <div class="section-head">
+            <div>
+              <h3>Tu consulta, fácil y directa</h3>
+              <p>
+                Una web simple y profesional para que quien llegue entienda rápido qué ofrecen y pueda escribir sin vueltas.
+              </p>
+            </div>
+            <span class="badge-soft">Conversión enfocada en WhatsApp</span>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <div class="step-num">1</div>
+              <h4>Escribís por WhatsApp</h4>
+              <p>
+                Contacto directo desde el botón principal, sin perder tiempo buscando enlaces.
+              </p>
+            </article>
+
+            <article class="step">
+              <div class="step-num">2</div>
+              <h4>Recibís atención personalizada</h4>
+              <p>
+                Consulta sobre turnos, terapias, plantas, catálogo o disponibilidad.
+              </p>
+            </article>
+
+            <article class="step">
+              <div class="step-num">3</div>
+              <h4>Coordinás turno o pedido</h4>
+              <p>
+                Proceso más simple, ordenado y profesional para el cliente.
+              </p>
+            </article>
+          </div>
+
+          <div class="cta-panel">
+            <div>
+              <h4>¿Querés consultar o reservar?</h4>
+              <p>Respuesta por WhatsApp y atención personalizada.</p>
+            </div>
+            <a class="btn btn-primary" href="https://wa.me/541166829897?text=Hola%20La%20Boticaria%20Puerto%20Madryn%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">Hablar por WhatsApp ahora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOGO / FORM -->
+    <section id="catalogo">
+      <div class="container">
+        <div class="card section-card">
+          <div class="section-head">
+            <div>
+              <h3>Catálogo y formulario de consulta</h3>
+              <p>
+                Accesos rápidos para centralizar el catálogo y la toma de datos desde un mismo lugar.
+              </p>
+            </div>
+            <span class="badge-soft">Links externos integrados</span>
+          </div>
+
+          <div class="links-grid">
+            <a class="link-card" href="#" onclick="return false;" aria-label="Catálogo (demo)">
+              <div class="left">
+                <div class="ico">C</div>
+                <div>
+                  <h4>Ver catálogo completo</h4>
+                  <p>
+                    En producción puede vincularse al documento de catálogo actual o a una versión web más visual.
+                  </p>
+                </div>
+              </div>
+              <span class="badge-soft">Demo</span>
+            </a>
+
+            <a class="link-card" href="https://forms.gle/FnAyMGram4zq1J2N6" target="_blank" rel="noopener noreferrer" aria-label="Abrir formulario">
+              <div class="left">
+                <div class="ico">F</div>
+                <div>
+                  <h4>Completar formulario</h4>
+                  <p>
+                    Acceso al formulario visible en el perfil para consultas o recopilación de datos.
+                  </p>
+                </div>
+              </div>
+              <span class="badge-soft">Abrir</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIANZA -->
+    <section id="confianza">
+      <div class="container">
+        <div class="card section-card">
+          <div class="section-head">
+            <div>
+              <h3>Por qué esta demo suma al proyecto</h3>
+              <p>
+                Pensada para mostrar una presencia digital más clara, profesional y orientada a consultas reales.
+              </p>
+            </div>
+            <span class="badge-soft">Simple + profesional</span>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust">
+              <strong>Imagen profesional</strong>
+              <span>Mejor presentación para compartir en bio y estados.</span>
+            </div>
+            <div class="trust">
+              <strong>Contacto directo</strong>
+              <span>WhatsApp como CTA principal para turnos y consultas.</span>
+            </div>
+            <div class="trust">
+              <strong>Contenido ordenado</strong>
+              <span>Servicios, novedades, plantas y accesos en un solo lugar.</span>
+            </div>
+            <div class="trust">
+              <strong>Base escalable</strong>
+              <span>Se puede ampliar con más secciones, galería o catálogo web.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div class="card footer-card">
+        <div class="brand-inline">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-text">
+            <strong>La Boticaria Puerto Madryn</strong>
+            <span>Landing demo de presentación</span>
+          </div>
+        </div>
+
+        <p>
+          Demo conceptual para mostrar una versión web simple, profesional y enfocada en consultas por WhatsApp,
+          catálogo y novedades del espacio.
+        </p>
+
+        <div class="footer-note">
+          Puerto Madryn, Chubut · WhatsApp: +54 11 6682-9897 · Instagram: @laboticariapm
+        </div>
+
+        <div class="credit">
+          <a href="https://ciborg347.onrender.com" target="_blank" rel="noopener noreferrer">Creado y diseñado por Ciborg 347</a>
+        </div>
+      </div>
+
+      <div class="card footer-card">
+        <div class="footer-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#plantas">Plantas del mes</a>
+          <a href="#novedades">Novedades</a>
+          <a href="#turnos">Turnos / CTA</a>
+          <a href="#catalogo">Catálogo y formulario</a>
+          <a href="https://www.instagram.com/laboticariapm/" target="_blank" rel="noopener noreferrer">Instagram (@laboticariapm)</a>
+          <a href="https://wa.me/541166829897" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://forms.gle/FnAyMGram4zq1J2N6" target="_blank" rel="noopener noreferrer">Formulario</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a
+    class="wa-float"
+    href="https://wa.me/541166829897?text=Hola%20La%20Boticaria%20Puerto%20Madryn%2C%20vi%20la%20web%20y%20quiero%20consultar."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp"
+    title="WhatsApp"
+  >
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M13.601 2.326A7.854 7.854 0 0 0 8.02 0C3.65 0 .094 3.556.094 7.926c0 1.393.364 2.754 1.055 3.955L0 16l4.221-1.11a7.89 7.89 0 0 0 3.799.97h.003c4.37 0 7.926-3.556 7.926-7.926a7.86 7.86 0 0 0-2.348-5.608zM8.023 14.52h-.003a6.55 6.55 0 0 1-3.338-.912l-.24-.143-2.504.658.668-2.442-.156-.252a6.54 6.54 0 0 1-1.008-3.503c0-3.607 2.934-6.54 6.543-6.54a6.5 6.5 0 0 1 4.642 1.926 6.5 6.5 0 0 1 1.91 4.618c-.001 3.607-2.936 6.54-6.544 6.54zm3.587-4.904c-.196-.098-1.161-.573-1.342-.638-.18-.066-.312-.098-.443.098-.131.196-.508.638-.622.769-.114.131-.229.147-.425.049-.196-.098-.828-.305-1.578-.974-.584-.52-.979-1.161-1.093-1.357-.114-.196-.012-.302.086-.4.088-.087.196-.229.294-.343.098-.114.131-.196.196-.327.065-.131.033-.245-.016-.343-.049-.098-.443-1.063-.606-1.456-.159-.382-.321-.33-.443-.336a4.2 4.2 0 0 0-.376-.019c-.131 0-.343.049-.523.245-.18.196-.687.671-.687 1.635 0 .965.703 1.897.801 2.028.098.131 1.384 2.113 3.354 2.963.469.202.834.323 1.119.414.47.149.898.128 1.236.078.377-.056 1.161-.474 1.326-.932.164-.458.164-.85.115-.932-.049-.082-.18-.131-.376-.229z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
